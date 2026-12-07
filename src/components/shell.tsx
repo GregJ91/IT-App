@@ -5,8 +5,22 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Icon, type IconName } from "./icons";
 import { Avatar } from "./ui";
 
-/** `tab: false` keeps an item out of the phone tab bar (it stays in the phone menu). */
-export type NavItem = { href: string; label: string; short?: string; icon: IconName; count?: number; tab?: boolean };
+/**
+ * `tab: false` keeps an item out of the phone tab bar (it stays in the phone menu).
+ * `section` starts a titled group in the side menu; `bottom` pins an item above the signed-in person.
+ */
+export type NavItem = { href: string; label: string; short?: string; icon: IconName; count?: number; tab?: boolean; section?: string; bottom?: boolean };
+
+function Brand() {
+  return (
+    <div className="brand">
+      <span className="brand-tile" aria-hidden="true">
+        <Icon name="laptop" />
+      </span>
+      <span className="brand-name">IT Hub</span>
+    </div>
+  );
+}
 
 // The longest nav link that the current path sits under is the current page.
 function activeHref(path: string, items: NavItem[]) {
@@ -35,21 +49,22 @@ export function Shell(props: {
   const tabs = props.items.filter((i) => i.tab !== false);
   const more = props.items.length > tabs.length;
   const current = (href: string) => (href === active ? ({ "aria-current": "page" } as const) : {});
+  const link = (i: NavItem) => (
+    <Link key={i.href} href={i.href} {...current(i.href)}>
+      <Icon name={i.icon} />
+      <span>{i.label}</span>
+      {i.count ? <span className="count num">{i.count}</span> : null}
+    </Link>
+  );
   return (
     <div className="shell">
       <nav className="nav" aria-label="Main">
-        <div className="brand">
-          <img className="logo-img" src="/brand/logo.png" alt="Gardeners Dream" />
-          <div className="brand-sub">IT Hub · {props.subtitle}</div>
-        </div>
-        {props.items.map((i) => (
-          <Link key={i.href} href={i.href} {...current(i.href)}>
-            <Icon name={i.icon} />
-            <span>{i.label}</span>
-            {i.count ? <span className="count num">{i.count}</span> : null}
-          </Link>
-        ))}
+        <Brand />
+        {props.items
+          .filter((i) => !i.bottom)
+          .map((i) => [i.section ? <div key={`s-${i.section}`} className="nav-section">{i.section}</div> : null, link(i)])}
         <div className="spacer" />
+        {props.items.some((i) => i.bottom) && <div className="nav-bottom">{props.items.filter((i) => i.bottom).map(link)}</div>}
         <div className="me">
           <Avatar name={props.me.name} />
           <div className="who">
@@ -63,9 +78,9 @@ export function Shell(props: {
           </form>
         </div>
       </nav>
-      <div style={{ minWidth: 0 }}>
+      <div className="content">
         <header className="topbar">
-          <img className="logo-img" src="/brand/logo.png" alt="Gardeners Dream" />
+          <Brand />
           <div className="actions" style={{ gap: 4 }}>
             {more && (
               <button className="signout" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>

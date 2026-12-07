@@ -18,7 +18,7 @@ Internal notes are never sent to Slack. People are matched by email address, so 
    display_information:
      name: IT Hub
      description: Gardeners Dream IT jobs and updates
-     background_color: "#0f172a"
+     background_color: "#131313"
    features:
      bot_user:
        display_name: IT Hub

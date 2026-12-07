@@ -34,7 +34,9 @@ async function addConn(kind: "console" | "cloud" | "example" = "console", key = 
   const [c] = await db.insert(schema.netConnection).values({ name: kind, kind, url: URL_, apiKeyEnc: encryptSecret(key) }).returning();
   return c;
 }
-const minutes = (n: number, from = new Date("2026-10-29T10:00:00Z")) => new Date(from.getTime() + n * 60_000);
+// Two days ago on the hour: recent enough to sit inside the 30-day history, whatever today is.
+const BASE = new Date(Math.floor(Date.now() / 3_600_000) * 3_600_000 - 2 * 864e5);
+const minutes = (n: number, from = BASE) => new Date(from.getTime() + n * 60_000);
 
 describe("reading UniFi", () => {
   it("reads a console: sites, kit with uplinks, connected devices", async () => {

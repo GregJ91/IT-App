@@ -151,7 +151,7 @@ The end-to-end run walks through the whole story: an admin joins by invite and s
 | Assignment | Rules by category and site, first match wins |
 | Extras | Comments, internal notes, time tracking, satisfaction rating |
 | Inventory | Laptops, printers, scanners, Raspberry Pis, label printers, cupboard stock (keyboards, mice, screens, toner, labels). QR labels, photos, check-in/out with history, low-stock and warranty alerts, spreadsheet import |
-| Style | **E · Ocean**: dark navy sidebar, blue accent, Plus Jakarta Sans, soft rounded cards |
+| Style | **GD admin**: matches the Gardeners Dream admin tools. Dark throughout, near-black side menu with sections, charcoal cards, burnt-orange accent, Inter |
 | Stack | Next.js + TypeScript, PostgreSQL with Drizzle, Better Auth, Vitest and Playwright |
 
 ## Phases

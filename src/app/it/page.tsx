@@ -16,6 +16,20 @@ const greet = (d: Date) => {
 const today = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" });
 const dow = new Intl.DateTimeFormat("en-GB", { weekday: "narrow", timeZone: "UTC" });
 
+/** A small trend line, like the ones on the GD admin overview tiles. */
+function Sparkline({ values, label }: { values: number[]; label: string }) {
+  if (values.length < 2) return null;
+  const max = Math.max(1, ...values);
+  const step = 92 / (values.length - 1);
+  const d = values.map((v, i) => `${i ? "L" : "M"}${(i * step).toFixed(1)} ${(28 - (v / max) * 26).toFixed(1)}`).join(" ");
+  return (
+    <svg viewBox="0 0 92 30" role="img" aria-label={label}>
+      <title>{label}</title>
+      <path d={d} />
+    </svg>
+  );
+}
+
 export default async function Dashboard() {
   const u = await requireIT();
   const now = new Date();
@@ -41,9 +55,12 @@ export default async function Dashboard() {
         </div>
       </div>
       <div className="grid cols-4">
-        <Link className="panel kpi" href="/it/tickets">
+        <Link className="panel kpi hero" href="/it/tickets">
           <span className="label">Open jobs</span>
-          <span className="v">{d.open.length}</span>
+          <span className="spark">
+            <span className="v">{d.open.length}</span>
+            <Sparkline values={d.perDay.map((x) => x.n)} label={`${total} jobs raised in the last 14 days`} />
+          </span>
           <span className="d">{d.unassigned.length} unassigned</span>
         </Link>
         <Link className={`panel kpi ${d.breaching.length ? "alert" : ""}`} href="/it/tickets">

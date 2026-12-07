@@ -1,3 +1,4 @@
+import { Icon } from "./icons";
 import type { ReactNode } from "react";
 
 export function AuthFrame(props: { title: string; blurb: string; foot?: string; children: ReactNode }) {
@@ -5,8 +6,11 @@ export function AuthFrame(props: { title: string; blurb: string; foot?: string; 
     <div className="auth">
       <div className="side">
         <div className="brand">
-          <img className="logo-img" src="/brand/logo.png" alt="Gardeners Dream" />
-          <span style={{ fontWeight: 700 }}>IT Hub</span>
+          <span className="brand-tile" aria-hidden="true">
+            <Icon name="laptop" />
+          </span>
+          <span className="brand-name">IT Hub</span>
+          <span className="brand-sub">Gardeners Dream</span>
         </div>
         <div>
           <h1>{props.title}</h1>
