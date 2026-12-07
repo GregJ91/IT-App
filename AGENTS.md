@@ -7,3 +7,20 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Post a brief to the Task Manager after every push
+
+Greg tracks work in a Claude artifact called **Task Manager** (artifact slug `c36d1b62-ab12-4354-a93f-9d20c5b76f94`). After every successful `git push`, write one document to its database with the `db_write` tool of the claude-artifacts connector:
+
+- path: `updates/u<unix-ms>` (for example `updates/u1796659000000`), op `set`
+- data:
+  - `repo`: `"IT-App"`
+  - `branch`: the branch you pushed
+  - `title`: one line, under 80 characters, saying what changed
+  - `summary`: 1–3 plain sentences for a non-developer: what changed and why
+  - `status`: where the work is at, in a few words, e.g. `"In progress"`, `"Ready for review"`, `"Done"`, `"Blocked: waiting on X"`
+  - `next`: the next step, or `""`
+  - `commits`: `[{ "sha": "<full sha>", "msg": "<subject line>" }]` for the commits in this push
+  - `at`: the current time as unix milliseconds
+
+If the push finishes or starts a task in `tasks/`, update that task's `status` too (`"todo"`, `"doing"` or `"done"`, with `doneAt` in unix ms when done). Read it first with `db_get` so you can pass `ifVersion`. If the connector isn't available, skip this step and carry on.
