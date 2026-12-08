@@ -23,4 +23,6 @@ Greg tracks work in a Claude artifact called **Task Manager** (artifact slug `c3
   - `commits`: `[{ "sha": "<full sha>", "msg": "<subject line>" }]` for the commits in this push
   - `at`: the current time as unix milliseconds
 
+Tasks live in `tasks/<id>` with fields `title`, `status` (`"todo"`, `"doing"` or `"done"`), `date` (`YYYY-MM-DD` or `""`), `time` (`HH:MM` or `""`), `project`, `priority` (`"high"`, `"normal"` or `"low"`), `notes`, `remindAt` (unix ms or `null`), `reminded`, `source` (`"claude"` when you add one), `createdAt`, `updatedAt`, and optional `subtasks`: `[{ "id": "s1", "title": "…", "done": false }]`. When a task has several distinct parts, list them as `subtasks`, and tick off the ones a push completes.
+
 If the push finishes or starts a task in `tasks/`, update that task's `status` too (`"todo"`, `"doing"` or `"done"`, with `doneAt` in unix ms when done). Read it first with `db_get` so you can pass `ifVersion`. If the connector isn't available, skip this step and carry on.
